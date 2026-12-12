@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>先天大道｜2026 歌曲累加排行榜查詢</title>
+  <meta name="description" content="YouTube 先天大道頻道（@user-nan14949）2026 年上傳歌曲累計觀看次數排行榜，支援搜尋、仙佛慈訓與男女調篩選、以及排行榜海報下載。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Top Utility Bar -->
+    <nav class="top-bar" aria-label="頁面工具列">
+      <a class="channel-link" href="https://www.youtube.com/@user-nan14949" target="_blank" rel="noopener noreferrer">
+        <span class="dot-seal" aria-hidden="true">道</span>
+        先天大道 YouTube 頻道
+      </a>
+      <div class="top-actions">
+        <button id="btnPoster" class="btn-outline" type="button" title="檢視與下載排行榜海報">
+          🖼️ 海報預覽／下載
+        </button>
+        <button id="btnFontSize" class="btn-outline" type="button" aria-pressed="false" title="切換標準／大字閱讀模式">
+          Aa 大字模式
+        </button>
+      </div>
+    </nav>
+
+    <!-- Hero Header -->
+    <header class="hero">
+      <div class="hero-badge">2026 年度統計 · 累計點擊率查詢</div>
+      <h1 class="hero-title">先天大道 歌曲排行榜</h1>
+      <p class="hero-subtitle">
+        收錄 2026 年上傳影片前 20 名（全頻道 431 部皆為 2026 年上傳），支援<strong>同歌名男女調累加排行</strong>與<strong>原單片明細</strong>即時查詢。
+      </p>
+      <div class="hero-divider" aria-hidden="true">
+        <span></span><i></i><span></span>
+      </div>
+    </header>
+
+    <!-- Summary KPI Strip -->
+    <section class="kpi-strip" aria-label="統計摘要">
+      <div class="kpi-card">
+        <span class="kpi-label">總曲目（合併後）</span>
+        <strong class="kpi-value">17 首</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">榜首最高累計</span>
+        <strong class="kpi-value accent">45.6 萬</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">男女調合併曲目</span>
+        <strong class="kpi-value">3 組</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">統計基準日</span>
+        <strong class="kpi-value">2026/12/13</strong>
+      </div>
+    </section>
+
+    <!-- Controls: Mode Tabs + Search + Filters -->
+    <section class="controls" aria-label="搜尋與篩選控制區">
+      <div class="mode-tabs" role="tablist" aria-label="排行榜模式">
+        <button id="tabMerged" class="mode-tab active" role="tab" aria-selected="true" type="button">
+          17 首累加排行（男女調合併）
+        </button>
+        <button id="tabRaw" class="mode-tab" role="tab" aria-selected="false" type="button">
+          原 Top 20 單支影片排行
+        </button>
+      </div>
+
+      <div class="search-row">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="搜尋歌名、原曲名或仙佛聖號（例如：天路、古月照今塵、關聖帝君）…"
+            aria-label="搜尋歌曲"
+          />
+          <button id="btnClearSearch" class="clear-btn hidden" type="button" aria-label="清除搜尋">✕</button>
+        </div>
+      </div>
+
+      <div class="filter-row" role="group" aria-label="快速篩選">
+        <button class="filter-chip active" data-filter="all" type="button">全部</button>
+        <button class="filter-chip" data-filter="merged" type="button">僅看男女調合併</button>
+        <button class="filter-chip" data-filter="jigong" type="button">濟公活佛／和尚</button>
+        <button class="filter-chip" data-filter="other-deity" type="button">其他仙佛聖訓</button>
+        <button class="filter-chip" data-filter="male" type="button">含男調</button>
+        <button class="filter-chip" data-filter="female" type="button">含女調</button>
+      </div>
+
+      <div class="result-meta">
+        <span id="resultCount">顯示 17 筆結果</span>
+      </div>
+    </section>
+
+    <!-- Ranking List -->
+    <main id="rankingList" class="ranking-list" aria-live="polite"></main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>資料來源：<a href="https://www.youtube.com/@user-nan14949" target="_blank" rel="noopener noreferrer">YouTube 先天大道（@user-nan14949）</a> · 2026/12/13 公開頁面統計</p>
+      <p class="footer-note">註：累加排行係就原 Top 20 榜單內同歌名男女調進行合併加總；觀看次數依 YouTube 公開顯示之四捨五入數值與熱門排序為準。</p>
+    </footer>
+  </div>
+
+  <!-- Poster Lightbox Modal -->
+  <div id="posterModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modalTitle">2026 歌曲累加排行榜海報（9:16 高清 PNG）</h2>
+        <button id="btnCloseModal" class="modal-close" type="button" aria-label="關閉預覽">✕</button>
+      </div>
+      <div class="modal-body">
+        <img
+          src="2026_先天大道_17首歌曲累加排行榜.png"
+          alt="先天大道 2026 歌曲累加排行榜 17 首海報"
+          class="poster-img"
+        />
+      </div>
+      <div class="modal-footer">
+        <a
+          href="2026_先天大道_17首歌曲累加排行榜.png"
+          download="2026_先天大道_17首歌曲累加排行榜.png"
+          class="btn-primary"
+        >
+          ⬇ 下載 1080p 海報圖檔
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
